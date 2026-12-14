@@ -14,7 +14,7 @@ export class Registerpage {
         //- - this.page on the left: we store that page inside our current RegisterPage object.
         //page on the right: the Playwright page we receive.
 
-        this.clickonjoinus = page.getByText('Join Us');
+        this.clickonjoinus = page.getByText('Sign up');
         this.enteremail = page.locator('#register-email');
         this.enterpwd = page.locator('#register-password');
         this.enterconfirmpwd = page.locator('[name="confirm"]');
@@ -28,7 +28,7 @@ export class Registerpage {
         console.log(await this.page.url());
         await expect(this.page).toHaveTitle('Delta Streetwear & Tracksuits — GoodDeal');
         // await this.page.screenshot({path:'Homepage.png'})
-        await this.clickonjoinus.click();
+        await this.clickonjoinus.first().click();
         await expect(this.page).toHaveTitle('Create an account — GoodDeal');
     }
 
